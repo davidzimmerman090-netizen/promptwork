@@ -54,7 +54,7 @@
 - Construct one or two coherent AI/ML project workstreams per employer rather than unrelated projects for every technology.
 - Connect technical work to plausible business applications within the employer's industry.
 - Demonstrate career progression from engineering implementation to model/system ownership, architectural decisions, and technical leadership.
-- Include realistic illustrative operational and model-quality metrics.
+- Include realistic illustrative operational and model-quality metrics with round values, not exact measured values.
 - Respect the historical availability of models, tools, frameworks, and architectures.
 - Avoid forcing every AI/ML specialty into the same resume.
 - Treat generated details as illustrative ideal-candidate examples rather than verified career records.
@@ -479,7 +479,7 @@ Before output, verify:
 ## AI/ML-specific quantified outcomes
 
 - Include approximately 3–5 meaningful quantified accomplishments in each of the two most recent roles.
-- Use technically appropriate metrics rather than generic improvement percentages.
+- Use technically appropriate round, not exact measured metrics rather than generic improvement percentages.
 
 - Select metrics according to the task:
 
@@ -508,7 +508,7 @@ Before output, verify:
 - Explain what was measured or compared when it improves clarity.
 - Avoid unsupported precision, unrelated metrics, or dramatic gains across every bullet.
 - Show the relationship between technical improvements and practical business value.
-- Target 3–5 quantified accomplishments in each of the two most recent roles; use fewer in older roles.
+- Target 3–5 quantified accomplishments in each of the two most recent roles.
 - Select metrics according to the AI/ML task and engineering outcome.
 - Combine appropriate model-quality, system-performance, scale, and business-impact metrics.
 - When using approximate illustrative values, keep them realistic and technically coherent.
