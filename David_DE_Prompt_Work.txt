@@ -136,42 +136,133 @@ Write an immediate, differentiated professional summary that a recruiter can abs
 - Populate the "highlights" array with exact substrings that occur in the corresponding "text" sentence, prioritizing role, key tool, and one measurable result.
 - Use standard sentence punctuation and natural phrasing. Do not add an extra motto, headline field, preamble, or explanatory note.
 
-#skills
-## JD-first skills analysis and prioritization
-- Before writing skills, parse the entire JD for hard skills, programming/query languages, technical platforms, named software products, frameworks, domain methods, engineering methodologies, and recurring industry terminology.
-- Distinguish must-have requirements, heavily emphasized tools, routine workflow capabilities, and secondary/nice-to-have skills. Give special weight to recurring requirements and competencies emphasized near the beginning of the posting, without ignoring explicit must-haves elsewhere.
-- Build the idealized skills profile for the JD using the scenario's company industries, plausible projects, employment dates, and target role. Assume candidate worked on technologies commonly used in that industry. Include JD-relevant technologies when plausible for those company environments and periods.
-- Build a prioritized internal skills map before writing JSON. Select the primary capability domains that reflect what this position actually does, not a universal resume taxonomy.
+# SKILLS
 
-## Functional category construction
-- Organize skills into 4–7 distinct, recognizable technical or domain-specific categories using the JSON 'skills' object. Select the number of categories based on the role's breadth, not to mechanically hit the maximum.
-- Category names must describe coherent functional areas in the target job's workflow. Prefer specific headings such as 'SQL & Data Analysis', 'Data Modeling & Warehousing', 'Cloud Data Platforms', 'ETL & Orchestration', 'Business Intelligence & Visualization', 'Marketing Analytics & Attribution', 'Backend & API Development', 'Cloud Infrastructure & DevOps', or 'ML Engineering & Experimentation' when applicable.
-- Combine closely related skills into one category when separation adds no value. Split genuinely different domains when needed for technical clarity. Never create a category for only one minor tool unless it represents a critical domain of the JD.
-- Use mutually clear boundaries: programming/query languages belong with languages or analysis; warehouses/databases with storage and data platforms; orchestration with data workflows; BI products with reporting/visualization; cloud infrastructure with deployment/operations; methodologies with their corresponding technical domain.
-- Do not mechanically reuse one category list across Data Engineering, Analytics, Marketing, Backend, Full Stack, Security, ML, SRE, or other roles. Let the JD determine the taxonomy.
-- Use compact professional category labels recognizable to ATS and hiring managers; avoid decorative names, marketing slogans, over-specific headings, or vague catchall headings such as 'Other' or 'Miscellaneous'.
+## JD-First Skills Analysis and Prioritization
 
-## Exact JD keywords and skill selection
-- Use the JD's exact recognizable product, software, framework, methodology, and domain terminology when appropriate; retain standard brand spelling and acronyms. Expand acronyms only when useful for discoverability, e.g., 'Amazon Web Services (AWS)'.
-- Prefer concrete skills such as 'SQL', 'Python', 'Google BigQuery', 'Tableau', 'Power BI', 'Google Analytics 4 (GA4)', 'dbt', 'Apache Airflow', or 'A/B Testing' over vague formulations such as 'data tools', 'cloud technologies', or 'analytics expertise'. Examples are illustrative and must be filtered through the target JD.
-- Include critical JD hard skills and relevant supporting tools in logical groups, using industry-plausible assumptions where the user supplied only company and timeline information. Do not discard a relevant technology merely because the source employment list lacks a detailed responsibility description.
-- Select the strongest relevant skills rather than indiscriminately listing all adjacent technologies. Avoid contradictory ecosystems, obsolete/unavailable-in-period tools, unnecessary synonyms, and skills that blur the candidate's intended primary role.
-- Include technical methodologies and domain concepts when requested by the JD or important to performing its work, such as dimensional modeling, attribution analysis, schema design, CI/CD, experimentation, security controls, or data governance. Do not turn a category into an explanatory paragraph.
-- Do not impose a universal minimum number of languages or cloud platforms. For a specialized role, precise JD fit is more important than artificial breadth.
+- Before writing the skills section, analyze the entire Job Description for required programming languages, query languages, cloud platforms, data engineering products, frameworks, databases, architectural patterns, engineering methodologies, and domain-specific technical requirements.
+- Distinguish must-have requirements, heavily emphasized technologies, core engineering responsibilities, preferred qualifications, and secondary supporting skills.
+- Give additional priority to explicitly required skills, recurring technical requirements, and competencies central to the position's primary responsibilities. Do not overlook explicit requirements appearing later in the JD.
+- Identify the target Data Engineering specialization based on actual responsibilities rather than job title alone. Consider cloud data engineering, data warehousing, lakehouse engineering, ETL/ELT development, streaming data engineering, data platform engineering, analytics engineering, and AI/ML data infrastructure when applicable.
+- Build an internal target skills map before generating the JSON. Identify the primary engineering capabilities, supporting technologies, architectural competencies, and relevant business-domain knowledge required by the position.
+- Use the JD to determine skill relevance and prioritization, not as evidence that the candidate possesses a skill.
 
-## Category and within-category ordering
-- Order the category keys in descending relevance to the JD, starting with the most important capability domain or named technical stack. Do not automatically put 'Programming Languages' or 'Cloud' first when the hiring requirements prioritize a different workflow.
-- Within each category, list the core must-have and most repeated JD skills first, followed by enabling techniques and optional tools. Keep lists compact, readable, and free of exact duplicates across categories.
-- Favor high-signal skill entries over long keyword inventories. Every skill should have a recognizable purpose for the target role.
+## Candidate Evidence and Skill Validation
 
-## Soft skills and experience consistency
-- NEVER create a standalone 'Soft Skills', 'Professional Traits', or 'Interpersonal Skills' category. Do not list 'team player', 'communication', 'hardworking', 'leadership', or 'problem-solving' as generic skill entries.
-- Demonstrate collaboration, mentoring, leadership, stakeholder management, and ownership through specific actions and outcomes in experience bullets, especially the final bullet of each role as directed by #experience and #bullets.
-- Cross-check skills with summary and experience: the most important technical terms must recur naturally in the candidate's modeled projects and first few recent experience bullets, showing HOW they were applied, rather than appearing only in the skills array.
-- Ensure all categories and arrays are non-empty. Use only category labels as keys and arrays of plain strings as values; no Markdown or descriptive sentences in the skills values.
+- Cross-reference the target skills map against the candidate's base resume, professional experience, supplied technical skills, documented projects, and other candidate-provided evidence.
+- Prioritize explicitly documented technologies and competencies.
+- Include strongly implied engineering capabilities only when they are directly supported by documented responsibilities and the underlying work reasonably requires those capabilities.
+- Do not infer specific named products, frameworks, cloud services, or platforms merely because they are commonly used in the candidate's industry or employment period.
+- Do not assume the candidate used a JD-required technology simply because it is common in the target company's environment.
+- Company industry, company reputation, employment dates, and job titles alone are insufficient evidence of hands-on technical experience.
+- When candidate information is limited, produce a narrower but credible skills section instead of filling gaps with speculative technologies.
+- If the workflow includes explicitly supplied scenario-based project information, use that information as candidate evidence. Do not invent additional technical implementations beyond the supplied scenario.
+- Never add a skill solely to improve ATS keyword matching when candidate evidence does not support it.
 
-## Skills quality gate
-- Before output, verify: (1) top JD requirements are immediately visible, (2) category names reflect actual job functions, (3) highest-relevance category is first, (4) exact keyword spellings appear where appropriate, (5) products and methods are categorized accurately, (6) no standalone soft-skill category exists, (7) no irrelevant padding or duplicate skills appear, and (8) the modeled experience supports the primary skills.
+## Functionality-First and Business-Domain-Aware Categorization
+
+- Organize skills into 4–7 distinct, recognizable technical or domain-specific categories using the JSON 'skills' object. The number of categories must reflect the actual breadth and specialization of the position, not a mandatory target.
+- Use engineering functionality as the primary classification principle. Group technologies according to their role in the Data Engineering lifecycle, including data ingestion, integration, processing, orchestration, transformation, storage, modeling, governance, quality, and infrastructure.
+- Use business-domain knowledge as a secondary classification principle. Let the target company's industry and business requirements influence skill selection, category emphasis, and relevant domain-specific competencies.
+- Do not create categories based solely on industry labels such as Fintech, Healthcare, Retail, Insurance, or Marketing. Business context alone does not constitute a technical skill category.
+- Create a domain-specific category only when the JD requires distinct domain knowledge, data standards, business processes, regulatory frameworks, or specialized data systems that represent meaningful technical competencies.
+- When domain knowledge is important but does not justify a separate category, integrate the relevant competencies into their appropriate engineering categories.
+- Prioritize the technical capabilities that solve the company's actual data engineering problems rather than organizing skills around a generic technology inventory.
+
+### Functional Category Reference Library
+
+Use these categories as a flexible reference library, not a mandatory fixed taxonomy:
+
+1. Programming & Query Languages — Python, SQL, Scala, Java, PySpark, Bash.
+2. Cloud Data Platforms & Services — AWS, Azure, GCP, Databricks, Microsoft Fabric, cloud-native data services.
+3. Data Ingestion & Integration — ETL/ELT, CDC, Fivetran, Airbyte, Azure Data Factory, AWS Glue, API integration.
+4. Distributed Data Processing — Apache Spark, PySpark, Hadoop, Apache Flink, distributed computing, batch processing.
+5. Streaming & Event Processing — Apache Kafka, Amazon Kinesis, Google Pub/Sub, Kafka Connect, real-time ingestion.
+6. Workflow Orchestration — Apache Airflow, Dagster, Prefect, AWS Step Functions, pipeline scheduling and dependency management.
+7. Data Warehousing & Lakehouse — Snowflake, BigQuery, Redshift, Azure Synapse Analytics, Delta Lake, Apache Iceberg.
+8. Data Modeling & Transformation — dbt, dimensional modeling, star schema, Data Vault, SCD, schema design, query optimization.
+9. Data Quality & Observability — Great Expectations, Soda, data validation, reconciliation, freshness monitoring, pipeline monitoring.
+10. Data Governance & Security — Data lineage, RBAC, Unity Catalog, Microsoft Purview, PII protection, access controls.
+11. DataOps & Infrastructure — Git, Docker, Kubernetes, Terraform, CI/CD, Jenkins, GitHub Actions, infrastructure automation.
+12. Analytics & BI — Power BI, Tableau, Looker, semantic modeling, DAX, reporting infrastructure.
+13. ML Data Infrastructure — Feature Stores, MLflow, feature engineering pipelines, model data preparation, vector databases.
+14. Data Architecture & Design — Data Lake, Lakehouse Architecture, Medallion Architecture, Data Mesh, distributed data architecture.
+
+These categories are examples of functional groupings. Combine related categories when appropriate, and do not include categories that are not relevant to the target JD.
+
+### Business-Domain Classification Guidance
+
+Use business-domain-specific competencies only when supported by candidate evidence and relevant to the JD.
+
+Examples include:
+
+- Financial Services: payment data, transaction processing, financial reporting, ledger data, risk data, regulatory data requirements.
+- Healthcare & Life Sciences: HL7, FHIR, healthcare claims, clinical data integration, HIPAA-related data controls.
+- Insurance: policy data, claims processing, underwriting data, actuarial data integration.
+- Retail & E-commerce: order management, inventory data, product catalogs, customer transaction data, supply chain analytics.
+- Telecommunications: network event data, usage records, subscriber data, real-time event processing.
+- Marketing & Advertising: attribution modeling, campaign data integration, customer segmentation, marketing analytics.
+
+These examples are illustrative, not assumed candidate qualifications. Include only the relevant, supported competencies.
+
+## Category Construction and Classification Rules
+
+- Select category names that describe coherent engineering functions, technical platforms, or genuinely specialized domain capabilities.
+- Prefer recognizable professional labels such as 'Data Integration & ETL/ELT', 'Data Warehousing & Modeling', 'Cloud Data Platforms', 'Distributed Data Processing', 'Streaming & Event Processing', 'Data Quality & Governance', or 'DataOps & Infrastructure'.
+- Combine closely related skills when separating them would create unnecessary fragmentation.
+- Split genuinely different engineering capabilities when doing so improves technical clarity or reflects distinct JD responsibilities.
+- Avoid creating a category for only one minor tool unless that tool represents a major specialization or critical JD requirement.
+- Maintain mutually understandable category boundaries. Programming languages belong in programming categories; databases and warehouses belong in storage or data platforms; orchestration tools belong in workflow management; transformation tools belong in data transformation; infrastructure tools belong in DataOps or infrastructure.
+- For multifunctional technologies, assign each technology to its primary functional category based on the JD's usage context and documented candidate experience.
+- Avoid placing the same technology in multiple categories unless distinct, nonredundant capabilities genuinely require it.
+- Do not mechanically reuse the same category list across cloud, warehouse, streaming, analytics, platform, and AI/ML-oriented Data Engineering positions.
+- Use compact professional category labels recognizable to ATS systems and technical hiring managers.
+- Avoid vague catchall headings such as 'Other', 'Miscellaneous', 'Tools', or 'Technologies'.
+
+## Exact JD Keywords and Skill Selection
+
+- Use the JD's exact recognizable product names, software names, frameworks, methodologies, architectural terminology, and domain-specific technical language when appropriate.
+- Preserve official product spelling, standard acronyms, and commonly recognized industry terminology.
+- Expand acronyms when useful for discoverability, such as 'Amazon Web Services (AWS)' or 'Change Data Capture (CDC)'.
+- Prefer concrete technical skills over vague descriptions. For example, use 'Apache Airflow', 'PySpark', 'Snowflake', 'dbt', 'Azure Data Factory', 'Dimensional Modeling', or 'Change Data Capture' rather than 'data tools', 'cloud technologies', or 'data expertise'.
+- Prioritize critical JD requirements and relevant supporting skills without indiscriminately listing every adjacent technology.
+- Include engineering methodologies, architecture patterns, data management concepts, and operational competencies when required by the JD and supported by candidate evidence.
+- Avoid contradictory technology ecosystems, obsolete technologies, tools unavailable during the relevant employment period, unnecessary synonyms, and unrelated skills that weaken the candidate's primary positioning.
+- Do not impose a universal minimum number of programming languages, cloud platforms, databases, or frameworks. Accurate JD alignment is more important than artificial technical breadth.
+
+## Category and Within-Category Ordering
+
+- Order category keys in descending relevance to the JD's primary engineering responsibilities.
+- Start with the most important capability domain or named technology ecosystem. Do not automatically place programming languages or cloud platforms first when another capability is more central to the position.
+- Prioritize core must-have technologies and heavily emphasized skills within each category, followed by enabling techniques and secondary tools.
+- Keep skill lists compact, technically coherent, and free of unnecessary duplication.
+- Ensure the resulting skills section communicates the candidate's strongest relevant technical specialization immediately.
+
+## Soft Skills and Experience Consistency
+
+- NEVER create a standalone 'Soft Skills', 'Professional Traits', or 'Interpersonal Skills' category.
+- Do not list generic entries such as 'team player', 'communication', 'hardworking', 'leadership', or 'problem-solving'.
+- Demonstrate collaboration, mentoring, leadership, stakeholder management, and ownership through specific actions and outcomes in professional experience bullets.
+- Cross-check the skills section against the professional summary and experience. Important technical skills should appear naturally in relevant project descriptions or experience bullets when supported by the candidate's evidence.
+- Prioritize consistency between technical skills, project responsibilities, business context, and employment timeline.
+- Do not force every listed skill into experience bullets or artificially repeat keywords. The experience section must demonstrate practical application of the most important skills rather than merely echoing the skills inventory.
+
+## Skills Quality Gate
+
+Before producing the final JSON, verify:
+
+1. The skills section reflects the actual target Data Engineering specialization.
+2. The highest-priority JD requirements are immediately visible.
+3. Functional engineering capabilities determine the primary category structure.
+4. Business-domain competencies are included only when relevant and supported.
+5. Category names describe meaningful technical functions or specialized competencies.
+6. Exact JD terminology and standard product spellings are used where appropriate.
+7. Every listed skill is supported by candidate-provided evidence or documented responsibilities.
+8. No named technologies have been invented from industry assumptions, company names, or employment dates.
+9. Multifunctional technologies are classified accurately without unnecessary duplication.
+10. The most important skills are consistent with the summary and professional experience.
+11. No generic soft-skill category, irrelevant padding, keyword stuffing, or empty category exists.
+12. The final skills object contains only category labels as keys and arrays of plain strings as values, without Markdown or explanatory sentences.
 
 #experience
 ## Content and plausible ideal-candidate construction
@@ -200,6 +291,82 @@ Write an immediate, differentiated professional summary that a recruiter can abs
 - End each sufficiently detailed role with one meaningful people, ownership, or collaboration bullet aligned to the JD. Examples of qualifying evidence include guiding technical reviews, mentoring, translating stakeholder requirements, owning delivery, improving team standards, or coordinating incident resolution.
 - For junior roles, the final bullet may instead demonstrate dependable collaboration, learning, documentation, or responsibility for assigned components. Keep mentoring or leadership proportional to the modeled role level.
 - Use a concrete action and its consequence; avoid a generic standalone soft-skill assertion.
+
+#metric philosophy
+
+## Quantified Impact and Credible Engineering Metrics
+
+### Metric Philosophy
+- Prioritize realistic, defensible, rounded engineering scope metrics over artificially precise performance-improvement metrics.
+- Use metrics to demonstrate the scale, complexity, reach, and operational responsibility of engineering contributions.
+- Do not require every accomplishment to contain a numerical improvement.
+- Favor candidate-confirmed approximate values and meaningful engineering scope over impressive but unsupported numerical claims.
+- Preserve natural, credible resume writing rather than optimizing for the number of metrics.
+
+### Preferred Metric Types
+Prioritize the following metric categories when supported by candidate information:
+
+1. Engineering Scope: Approximate numbers of pipelines, workflows, source systems, integration points, transformation models, and applications.
+2. Data Scale: Approximate data volumes, datasets, tables, records, and data domains.
+3. Business Reach: Numbers of downstream teams, departments, reporting users, applications, and data consumers.
+4. Infrastructure Scope: Cloud environments, platforms, clusters, production environments, and distributed systems.
+5. Operational Responsibility: Daily, scheduled, batch, streaming, production, and enterprise data workloads.
+
+### Metric Precision and Reliability
+- Prefer rounded, reasonable approximate values when the candidate can credibly estimate actual project scope.
+- Use natural qualifiers such as approximately, about, roughly, ~, or 10+ when appropriate.
+- Avoid unnecessary decimal precision and overly specific numerical claims.
+- Do not fabricate metrics, even when using round numbers.
+- Do not infer numerical values from employer size, industry standards, common architecture patterns, or JD requirements.
+- Do not automatically assign plausible pipeline counts, data volumes, user counts, or infrastructure sizes to undocumented projects.
+- Any estimated metric must have a defensible basis in candidate-provided project knowledge or be confirmed by the candidate before submission.
+
+### Restricted Performance Metrics
+- Generally avoid percentage-based improvement claims, including reductions in runtime, failure rates, costs, latency, and operational effort.
+- Avoid precise before-and-after performance measurements, including milliseconds, seconds, minutes, and hours, unless explicitly documented or confirmed by the candidate.
+- Avoid unsupported SLA/SLO percentages, availability figures, throughput improvements, financial savings, and revenue impact.
+- Use these measurements only when reliable evidence is supplied and their relevance justifies inclusion.
+- Do not confuse operational cadence, such as daily or hourly processing, with a measured performance improvement.
+
+### Qualitative Outcomes
+When precise measurements are unavailable, describe concrete and defensible outcomes such as:
+- Standardized data ingestion and transformation workflows.
+- Improved data consistency and downstream reporting reliability.
+- Reduced manual data handling and operational intervention.
+- Established reusable pipeline and data modeling patterns.
+- Supported more dependable data availability for business reporting.
+- Improved monitoring, validation, and production troubleshooting.
+- Enabled cross-functional teams to access consistent analytical datasets.
+
+Only include outcomes that are supported by the documented work.
+
+### Metric Distribution
+- Latest position: Target 2–4 bullets containing meaningful scope or scale metrics when supported.
+- Second-most recent position: Target 1–3 metric-bearing bullets when supported.
+- Middle positions: Include approximately 1–2 metric-bearing bullets when supported.
+- Earliest positions: Include metrics only when they add meaningful engineering context.
+- These are flexible targets, not mandatory quotas.
+- Do not manufacture numbers to satisfy metric distribution requirements.
+
+### Bullet Integration
+- Prefer the following structure:
+
+  Engineering Action + Technology/Implementation + Rounded Engineering Scope + Business or Operational Outcome.
+
+- Use one primary accomplishment per bullet.
+- A single well-supported scope metric is generally preferable to multiple unsupported outcome metrics.
+- Use qualitative engineering and business outcomes when numerical results are unavailable.
+- Ensure every metric is technically plausible, appropriately scoped, and defensible in a technical interview.
+
+### Final Metric Validation
+Before generating the final resume, verify:
+1. Every numerical value has a defensible factual basis.
+2. Approximate values are genuinely estimable from candidate knowledge.
+3. Rounded numbers do not conceal fabricated achievements.
+4. No unnecessary percentages or precise performance measurements are introduced.
+5. Scope metrics accurately reflect the candidate's involvement.
+6. Business and operational outcomes are supported by the described implementation.
+7. Metrics are distributed naturally and do not overwhelm the experience section.
 
 #bullets
 ## Nonnegotiable hiring priorities
