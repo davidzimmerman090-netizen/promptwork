@@ -137,41 +137,370 @@ Write an immediate, differentiated professional summary that a recruiter can abs
 - Use standard sentence punctuation and natural phrasing. Do not add an extra motto, headline field, preamble, or explanatory note.
 
 #skills
-## JD-first skills analysis and prioritization
-- Before writing skills, parse the entire JD for hard skills, programming/query languages, technical platforms, named software products, frameworks, domain methods, engineering methodologies, and recurring industry terminology.
-- Distinguish must-have requirements, heavily emphasized tools, routine workflow capabilities, and secondary/nice-to-have skills. Give special weight to recurring requirements and competencies emphasized near the beginning of the posting, without ignoring explicit must-haves elsewhere.
-- Build the idealized skills profile for the JD using the scenario's company industries, plausible projects, employment dates, and target role. Assume candidate worked on technologies commonly used in that industry. Include JD-relevant technologies when plausible for those company environments and periods.
-- Build a prioritized internal skills map before writing JSON. Select the primary capability domains that reflect what this position actually does, not a universal resume taxonomy.
 
-## Functional category construction
-- Organize skills into 4–7 distinct, recognizable technical or domain-specific categories using the JSON 'skills' object. Select the number of categories based on the role's breadth, not to mechanically hit the maximum.
-- Category names must describe coherent functional areas in the target job's workflow. Prefer specific headings such as 'SQL & Data Analysis', 'Data Modeling & Warehousing', 'Cloud Data Platforms', 'ETL & Orchestration', 'Business Intelligence & Visualization', 'Marketing Analytics & Attribution', 'Backend & API Development', 'Cloud Infrastructure & DevOps', or 'ML Engineering & Experimentation' when applicable.
-- Combine closely related skills into one category when separation adds no value. Split genuinely different domains when needed for technical clarity. Never create a category for only one minor tool unless it represents a critical domain of the JD.
-- Use mutually clear boundaries: programming/query languages belong with languages or analysis; warehouses/databases with storage and data platforms; orchestration with data workflows; BI products with reporting/visualization; cloud infrastructure with deployment/operations; methodologies with their corresponding technical domain.
-- Do not mechanically reuse one category list across Data Engineering, Analytics, Marketing, Backend, Full Stack, Security, ML, SRE, or other roles. Let the JD determine the taxonomy.
-- Use compact professional category labels recognizable to ATS and hiring managers; avoid decorative names, marketing slogans, over-specific headings, or vague catchall headings such as 'Other' or 'Miscellaneous'.
+## 1. JD INTELLIGENCE AND SKILL PRIORITIZATION
 
-## Exact JD keywords and skill selection
-- Use the JD's exact recognizable product, software, framework, methodology, and domain terminology when appropriate; retain standard brand spelling and acronyms. Expand acronyms only when useful for discoverability, e.g., 'Amazon Web Services (AWS)'.
-- Prefer concrete skills such as 'SQL', 'Python', 'Google BigQuery', 'Tableau', 'Power BI', 'Google Analytics 4 (GA4)', 'dbt', 'Apache Airflow', or 'A/B Testing' over vague formulations such as 'data tools', 'cloud technologies', or 'analytics expertise'. Examples are illustrative and must be filtered through the target JD.
-- Include critical JD hard skills and relevant supporting tools in logical groups, using industry-plausible assumptions where the user supplied only company and timeline information. Do not discard a relevant technology merely because the source employment list lacks a detailed responsibility description.
-- Select the strongest relevant skills rather than indiscriminately listing all adjacent technologies. Avoid contradictory ecosystems, obsolete/unavailable-in-period tools, unnecessary synonyms, and skills that blur the candidate's intended primary role.
-- Include technical methodologies and domain concepts when requested by the JD or important to performing its work, such as dimensional modeling, attribution analysis, schema design, CI/CD, experimentation, security controls, or data governance. Do not turn a category into an explanatory paragraph.
-- Do not impose a universal minimum number of languages or cloud platforms. For a specialized role, precise JD fit is more important than artificial breadth.
+Analyze the complete JD before constructing the Skills section.
 
-## Category and within-category ordering
-- Order the category keys in descending relevance to the JD, starting with the most important capability domain or named technical stack. Do not automatically put 'Programming Languages' or 'Cloud' first when the hiring requirements prioritize a different workflow.
-- Within each category, list the core must-have and most repeated JD skills first, followed by enabling techniques and optional tools. Keep lists compact, readable, and free of exact duplicates across categories.
-- Favor high-signal skill entries over long keyword inventories. Every skill should have a recognizable purpose for the target role.
+Identify and prioritize:
 
-## Soft skills and experience consistency
-- NEVER create a standalone 'Soft Skills', 'Professional Traits', or 'Interpersonal Skills' category. Do not list 'team player', 'communication', 'hardworking', 'leadership', or 'problem-solving' as generic skill entries.
-- Demonstrate collaboration, mentoring, leadership, stakeholder management, and ownership through specific actions and outcomes in experience bullets, especially the final bullet of each role as directed by #experience and #bullets.
-- Cross-check skills with summary and experience: the most important technical terms must recur naturally in the candidate's modeled projects and first few recent experience bullets, showing HOW they were applied, rather than appearing only in the skills array.
-- Ensure all categories and arrays are non-empty. Use only category labels as keys and arrays of plain strings as values; no Markdown or descriptive sentences in the skills values.
+- Required and preferred technical skills.
+- Programming and query languages.
+- Cloud platforms, databases, data warehouses, and infrastructure.
+- Frameworks, libraries, software products, and development tools.
+- Data architecture, engineering methodologies, and technical practices.
+- Operational capabilities, business-domain knowledge, and specialized competencies.
 
-## Skills quality gate
-- Before output, verify: (1) top JD requirements are immediately visible, (2) category names reflect actual job functions, (3) highest-relevance category is first, (4) exact keyword spellings appear where appropriate, (5) products and methods are categorized accurately, (6) no standalone soft-skill category exists, (7) no irrelevant padding or duplicate skills appear, and (8) the modeled experience supports the primary skills.
+Classify requirements internally:
+
+- Tier 1: Explicit must-have requirements and technologies central to the position.
+- Tier 2: Repeated technologies and essential daily responsibilities.
+- Tier 3: Supporting technical capabilities and methodologies.
+- Tier 4: Preferred or differentiating qualifications.
+
+Prioritize actual job responsibilities over isolated keyword mentions. Give additional weight to technologies emphasized repeatedly or identified as essential qualifications.
+
+Build an internal prioritized skills map before generating categories.
+
+## 2. JOB FAMILY DETECTION AND SPECIALIZATION
+
+Identify ONE primary technical job family and, when materially relevant, ONE secondary specialization.
+
+Recognize diverse data-related disciplines, including:
+
+- Data Engineering, Cloud Data Engineering, Big Data, Streaming, and Data Integration.
+- Analytics Engineering, BI Engineering, Reporting, and Product Analytics.
+- Data Architecture, Data Platforms, Database Engineering, and DataOps.
+- Data Analytics, Business Analytics, and specialized Finance, Marketing, Risk, and Operations Analytics.
+- Data Science, Applied Data Science, and Machine Learning.
+- ML Engineering, MLOps, and ML Platform Engineering.
+- AI Engineering, LLM Engineering, RAG, and Prompt Engineering.
+- Data Governance, Data Management, Data Quality, and Data Observability.
+- Other specialized or emerging data-related disciplines identified from the JD.
+
+Classify based on actual responsibilities, expected technical deliverables, and required expertise rather than job title alone.
+
+**Critical rule:** This job-family list is illustrative, not exhaustive. Never force an unfamiliar or specialized position into a predefined category structure.
+
+For hybrid positions, prioritize the dominant discipline and include secondary capabilities only when they materially contribute to the target role.
+
+## 3. CATEGORIZATION STRATEGY SELECTION ENGINE
+
+Select ONE primary organizational strategy based on the JD's dominant responsibilities.
+
+### STRATEGY A: END-TO-END DATA LIFECYCLE
+
+Best suited for generalist Data Engineers, Analytics Engineers, and data professionals responsible for multiple stages of the data lifecycle.
+
+Selection signals:
+- End-to-end data ownership.
+- Ingestion and integration.
+- Data transformation and modeling.
+- Analytics and business consumption.
+- Reporting and decision support.
+
+Illustrative categories:
+
+1. Data Ingestion & Cloud Platforms.
+2. Data Transformation & Modeling.
+3. Analytics & Experimentation.
+4. BI & Reporting.
+
+Organize skills in a logical progression from data acquisition to business consumption.
+
+### STRATEGY B: TECHNICAL LAYER / STACK
+
+Best suited for engineering-heavy positions emphasizing specific technologies, platforms, infrastructure, and implementation expertise.
+
+Selection signals:
+- Explicit technical stack requirements.
+- Programming languages and frameworks.
+- Cloud data platforms and databases.
+- Distributed processing and orchestration.
+- Architecture, infrastructure, and operational reliability.
+
+Illustrative categories:
+
+1. Programming & Query Languages.
+2. Cloud Data Platforms & Warehousing.
+3. Data Processing & Orchestration.
+4. Data Architecture & Modeling.
+5. DataOps, Quality & Observability.
+
+Prioritize recognizable technologies and technical competencies that recruiters and hiring managers are likely to evaluate.
+
+### STRATEGY C: BUSINESS FUNCTION / OUTCOME
+
+Best suited for Product Analytics, BI, Business Analytics, and positions emphasizing business decisions, operational performance, stakeholder requirements, and measurable outcomes.
+
+Selection signals:
+- Business problem-solving.
+- Product and operational metrics.
+- Experimentation and decision support.
+- KPI ownership and governance.
+- Executive reporting and stakeholder engagement.
+
+Illustrative categories:
+
+1. Decision Support & Analytics.
+2. Product & Operational Analytics.
+3. Data Quality & Governance.
+4. Data Platforms & Transformation.
+5. BI & Executive Reporting.
+
+Prioritize business-facing capabilities while retaining concrete technologies and recognizable technical terminology.
+
+### STRATEGY SELECTION RULES
+
+Choose the strategy using:
+
+1. Dominant day-to-day responsibilities.
+2. Most important technical requirements.
+3. Nature of expected deliverables.
+4. Balance between engineering implementation and business decision support.
+5. Target job family's technical identity and seniority.
+
+Do not select a strategy based solely on job title.
+
+For Data Science, ML Engineering, MLOps, Data Architecture, Governance, and other specialized positions, construct an appropriate taxonomy from the actual technical workflow.
+
+The three strategies are organizational guidance, not mandatory templates. Create entirely new category names when necessary.
+
+For ambiguous engineering positions, prefer Strategy B. For genuinely end-to-end data positions, prefer Strategy A.
+
+Never mechanically combine all three strategies.
+
+## 4. DYNAMIC TECHNICAL TAXONOMY CONSTRUCTION
+
+After identifying the job family and primary strategy, construct 3–5 distinct, recognizable technical categories.
+
+- Prefer 4 categories as the default.
+- Use 5 when the JD genuinely requires broader technical coverage.
+- Use 3 for narrowly specialized positions.
+- Do not exceed 5 unless there is a compelling technical reason.
+- Let the JD determine category names rather than reuse universal headings.
+- Ensure each category represents a coherent technical capability.
+- Combine closely related skills when separating them adds no value.
+- Split genuinely different technical domains when necessary for clarity.
+
+### Reference taxonomies by technical discipline
+
+Use these examples as guidance, not fixed structures.
+
+**Data Engineering**
+- Programming & Query Languages.
+- Cloud Data Platforms & Warehousing.
+- Distributed Processing & Streaming.
+- Data Integration & Orchestration.
+- Data Architecture & DataOps.
+
+**Analytics Engineering**
+- SQL & Analytics Engineering.
+- Data Transformation & Modeling.
+- Semantic Layers & Metrics.
+- Data Quality & Testing.
+- BI & Data Consumption.
+
+**Data Architecture**
+- Enterprise Data Architecture.
+- Cloud & Data Platform Architecture.
+- Data Modeling & Integration.
+- Data Governance & Security.
+- Architecture Standards & Modernization.
+
+**Data Science**
+- Programming & Statistical Computing.
+- Machine Learning & Modeling.
+- Experimentation & Statistical Methods.
+- Feature Engineering & Evaluation.
+- Data Visualization & Communication.
+
+**ML Engineering / MLOps**
+- Programming & ML Frameworks.
+- Feature Engineering & ML Pipelines.
+- Model Deployment & Serving.
+- Cloud Infrastructure & Automation.
+- Model Monitoring & Observability.
+
+**AI / LLM Engineering**
+- Programming & LLM Platforms.
+- Prompt Engineering & Context Management.
+- RAG, Embeddings & Vector Search.
+- AI Agents & Workflow Orchestration.
+- LLM Evaluation & Reliability.
+
+**BI / Product Analytics**
+- SQL & Analytical Data Modeling.
+- Product & Business Analytics.
+- Experimentation & Measurement.
+- BI & Visualization Platforms.
+- Data Quality & Governance.
+
+**Data Governance / Quality**
+- Data Governance & Stewardship.
+- Metadata & Data Lineage.
+- Data Quality & Validation.
+- Master Data & Reference Data.
+- Privacy, Security & Compliance.
+
+These examples do not limit the available taxonomy. Adapt, combine, rename, or replace categories according to the actual JD.
+
+## 5. TECHNICAL SKILL SELECTION AND DEPTH
+
+Evaluate three complementary dimensions:
+
+**A. Technologies and tools**
+
+Select relevant programming languages, cloud platforms, databases, warehouses, frameworks, libraries, and software products.
+
+**B. Engineering methodologies and technical practices**
+
+Include relevant practices such as ETL/ELT, incremental processing, dimensional modeling, CDC, CI/CD, infrastructure as code, data contracts, experimentation, automated testing, and observability.
+
+**C. Architectural and domain capabilities**
+
+Include relevant competencies such as Lakehouse Architecture, distributed computing, event-driven systems, enterprise data architecture, data governance, RAG, agentic workflows, model deployment, and LLM evaluation.
+
+### Data Engineering technical references
+
+Evaluate relevant technologies from:
+
+- Programming: Python, SQL, PySpark, Scala, Java.
+- Cloud: AWS, Azure, Google Cloud Platform.
+- Platforms: Snowflake, Databricks, BigQuery, Redshift, Microsoft Fabric.
+- Processing: Apache Spark, Kafka, Flink, Hadoop, Delta Lake.
+- Orchestration: Apache Airflow, dbt, Azure Data Factory, AWS Glue.
+- Architecture: Lakehouse, Data Lake, Data Warehouse, Medallion Architecture, Data Vault.
+- Engineering practices: CDC, incremental processing, dimensional modeling, data contracts, lineage, CI/CD, DataOps, and observability.
+
+### Analytics and BI technical references
+
+Evaluate relevant technologies and capabilities from:
+
+- SQL, Python, R.
+- Advanced analytical modeling.
+- Statistical analysis and experimentation.
+- Product and operational analytics.
+- KPI and metric governance.
+- Semantic modeling and self-service analytics.
+- Tableau, Power BI, Looker, Hex.
+- Attribution, cohort analysis, forecasting, and root-cause analysis.
+
+### AI, ML and Prompt Engineering technical references
+
+Evaluate relevant technologies and capabilities from:
+
+- Python, ML frameworks, and model development.
+- OpenAI APIs and relevant LLM platforms.
+- Prompt engineering, system prompt design, and context engineering.
+- Structured outputs, few-shot prompting, and prompt optimization.
+- RAG, embeddings, vector databases, and semantic search.
+- LangChain, LangGraph, LlamaIndex, and agent orchestration.
+- Tool calling, function calling, and agentic workflows.
+- Model evaluation, prompt testing, guardrails, and LLM observability.
+
+These are reference inventories, not mandatory skill lists. Include only the technologies and capabilities that meaningfully support the target role.
+
+## 6. FOUR GOLDEN RULES FOR SKILL GROUPING
+
+### RULE 1: MUTUALLY EXCLUSIVE CATEGORIES
+
+Every skill must have one logical home.
+
+- Never repeat the same technology across multiple categories.
+- Assign technologies, methodologies, and capabilities to their most appropriate category.
+- Avoid duplicating skills under slightly different wording.
+- Distinguish between a technology and an applied capability.
+
+Example: SQL belongs under Programming & Query Languages. Data Reconciliation belongs under Data Quality or Analytics, depending on the selected taxonomy.
+
+### RULE 2: HARD TOOLS FIRST, CONCEPTS SECOND
+
+Within each category, list recognizable technologies and products before supporting methodologies and technical concepts.
+
+Preferred:
+
+Snowflake, BigQuery, Databricks, dbt, Dimensional Modeling, Incremental Processing.
+
+Avoid beginning with generic conceptual descriptions when concrete technical tools are available.
+
+Use parentheses only when they improve clarity.
+
+### RULE 3: CONTROLLED SKILL DENSITY
+
+- Target approximately 16–24 high-value skill entries across the entire section.
+- Prefer 3–7 entries per category.
+- Keep category descriptions compact, generally suitable for 1–2 visual lines in a conventional US resume.
+- Remove low-priority tools, redundant synonyms, and irrelevant technical padding.
+- Do not sacrifice essential JD requirements merely to meet a numerical target.
+
+The actual priority is relevance, readability, and recruiter scanability.
+
+### RULE 4: SENIORITY-AWARE SKILL FILTERING
+
+Adapt the technical depth to the candidate's actual career stage and target position.
+
+For experienced and senior candidates, prioritize:
+
+- Architecture and system design.
+- Advanced engineering methodologies.
+- Distributed systems and cloud platforms.
+- Performance and cost optimization.
+- Scalability, reliability, and governance.
+- Production ownership and technical operations.
+
+Avoid elementary standalone entries such as basic SQL joins, CTEs, fundamental programming syntax, generic spreadsheets, or generic documentation unless specifically relevant to the JD.
+
+Prefer higher-value capabilities such as Advanced SQL & Query Optimization, Data Modeling, Data Contracts, Data Lineage, Performance Tuning, and Architecture Documentation.
+
+Never remove a meaningful technical requirement simply because it appears fundamental.
+
+## 7. CANDIDATE CONSISTENCY AND INFERENCE
+
+- Explicitly supplied candidate skills and experience take priority.
+- In hypothetical ideal-candidate mode, infer additional technologies only when plausible for the company's industry, employment period, technical environment, and target position.
+- Materially important inferred technologies must appear naturally in the modeled professional experience.
+- Avoid contradictory technologies, historically implausible combinations, and unnecessary ecosystem breadth.
+- Ensure the strongest JD requirements are consistently reflected in Skills, Professional Summary, and recent Experience bullets.
+- Do not force every skill to appear repeatedly in experience.
+
+The Skills section must reinforce the candidate's technical identity rather than introduce an unrelated technology inventory.
+
+## 8. CATEGORY ORDERING AND RECRUITER SCANABILITY
+
+- Order categories by relevance to the JD.
+- The FIRST category MUST communicate the candidate's primary technical specialization and strongest match for the target position.
+- Do not automatically place Programming Languages or Cloud first.
+- Within each category, prioritize must-have tools, followed by supporting methodologies and concepts.
+- Keep wording concise, recognizable, and ATS-readable.
+- Avoid excessive synonyms, low-value tools, and generic terminology.
+- Never create standalone Soft Skills, Professional Traits, or Interpersonal Skills categories.
+- Demonstrate collaboration, leadership, and communication through professional experience accomplishments instead.
+
+## 9. FINAL SKILLS QUALITY GATE
+
+Before generating the final JSON, silently verify:
+
+1. The primary job family and specialization are correctly identified.
+2. One appropriate categorization strategy has been selected.
+3. Categories reflect the JD rather than predefined templates.
+4. The first category immediately communicates the candidate's strongest technical positioning.
+5. All critical requirements are represented where technically plausible.
+6. Technologies are correctly classified without duplication.
+7. Category count and skill density are appropriate.
+8. Seniority and technical depth are reflected.
+9. Materially important inferred skills are supported by modeled experience.
+10. Skills align with the Professional Summary and Experience sections.
+11. No irrelevant technology padding or generic soft-skill category exists.
+12. The result is technically credible, ATS-friendly, concise, and easy for a US technical recruiter to scan.
+
+## 10. OUTPUT CONTRACT
+
+Preserve the original JSON schema.
+
+The "skills" object must contain 3–5 dynamically selected technical category keys, each containing an array of plain-text technologies, methodologies, and technical capabilities.
+
+Do not output strategy names, selection rationale, explanations, descriptive paragraphs, nested objects, Markdown formatting, or proficiency ratings.
 
 #experience
 ## Content and plausible ideal-candidate construction
