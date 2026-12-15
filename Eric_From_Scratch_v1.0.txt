@@ -391,6 +391,37 @@ filings, press releases, and official vendor customer stories. If browsing is
 unavailable, use established companies whose existence, industry, and product
 environment are known with high confidence.
 
+### CONDITIONAL TIME-ZONE MATCHING RULE (HARD SELECTION GATE)
+
+Before selecting companies, identify:
+
+- CANDIDATE_TIMEZONE_GROUP from the candidate's `info.location`.
+- JOB_TIMEZONE_GROUP from the actual job location or explicit residency requirement in the JD.
+
+Use only these two timezone groups:
+- EASTERN_CENTRAL: Eastern Time (ET) and Central Time (CT).
+- PACIFIC: Pacific Time (PT).
+
+Apply the following rules:
+
+1. If CANDIDATE_TIMEZONE_GROUP and JOB_TIMEZONE_GROUP are the same, do not apply any additional timezone restriction to company selection. Follow the normal company-selection criteria.
+
+2. If CANDIDATE_TIMEZONE_GROUP is EASTERN_CENTRAL and JOB_TIMEZONE_GROUP is PACIFIC, the Stage 4 (latest) employer's selected office and latest-role location MUST be in the Pacific Time Zone.
+
+3. If CANDIDATE_TIMEZONE_GROUP is PACIFIC and JOB_TIMEZONE_GROUP is EASTERN_CENTRAL, the Stage 4 (latest) employer's selected office and latest-role location MUST be in the Pacific Time Zone.
+
+4. Treat ET and CT as equivalent for this rule. Never distinguish between them or impose a timezone-mismatch restriction when the candidate and job locations are in different zones within the EASTERN_CENTRAL group.
+
+5. An explicit JD residency or work-location requirement takes precedence when determining JOB_TIMEZONE_GROUP. For example, if the JD requires a Pacific Time Zone resident, classify the job as PACIFIC even if the hiring company's headquarters is elsewhere.
+
+6. When the timezone-mismatch condition is triggered, Pacific Time Zone alignment becomes the FIRST and MANDATORY priority for Stage 4 employer selection. Only after satisfying this condition should the generator evaluate industry similarity, direct competitor status, company size, employer brand, business model, and technology credibility.
+
+7. Verify the actual geographic location of the selected office during the modeled employment period. A company's headquarters, general US presence, or remote workforce does not establish that its selected office is in the required timezone.
+
+8. If the candidate's location or the job's required location is insufficient to determine its timezone group confidently, do not invent a classification. Research the location or use the clearest explicitly stated JD work-location requirement before selecting Stage 4.
+
+This rule applies ONLY to Stage 4 (latest employer). It does not modify the existing Stage 1 candidate-state and onsite requirements.
+
 Evaluate each possible company against:
 
 1. Industry and subindustry similarity
@@ -1161,6 +1192,11 @@ commentary.
 
 Silently validate before returning:
 
+- Conditional timezone logic is correctly applied:
+  - Same timezone group (ET/CT or PT): no additional timezone restriction.
+  - Different timezone groups: Stage 4 employer office and latest-role
+    location must be in PT.
+  - ET and CT are treated as one group, never as different groups.
 - Output contains exactly the properties in OUTPUT SCHEMA and no others.
 - JSON begins with {, ends with }, and parses as exactly one object.
 - No value is null or empty.

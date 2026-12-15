@@ -26,7 +26,7 @@ If conflicts occur, prioritize higher-order rules over lower ones.
 
 All generated text MUST use plain ASCII characters only.
 
-- Don'e use symbols that can breack ATS score sucah as "<", ">", "[", "]", " "{", "}", "\"
+- Don't use symbols that can breack ATS score sucah as "<", ">", "[", "]", " "{", "}", "\"
 - Never use em dashes and other characters that can't be converted to ASCII characters.
 - Avoid excessive or unnatural punctuation.
 - Do not overuse separators such as ";", ":" , "-"
