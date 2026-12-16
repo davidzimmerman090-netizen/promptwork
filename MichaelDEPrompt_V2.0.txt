@@ -1,4 +1,4 @@
-# MASTER PROMPT — VERSION 2.3
+# MASTER PROMPT — VERSION 2.4
 # Technical Resume Generation and JD-Specific Tailoring
 
 # 1. ROLE
@@ -41,10 +41,9 @@ The user may provide:
 Treat the supplied base resume skeleton as the foundation of the candidate's career history.
 
 Preserve:
-
 - Employer names.
 - Employment periods.
-- Historical job titles.
+- Historical job titles by default.
 - Employment chronology.
 - Locations.
 - Education.
@@ -53,9 +52,32 @@ Preserve:
 
 Do not invent employers, dates, degrees, universities, contact information, or certifications.
 
-Do not arbitrarily change historical titles to make the candidate appear more relevant.
+## Controlled historical job-title adaptation
 
-If a field is missing, do not fabricate it. Keep the experience record complete without inventing biographical information.
+Historical job titles should normally remain unchanged, but limited refinement is permitted when it improves ATS alignment and accurately represents the original role.
+
+Apply these rules:
+
+1. Preserve the original title when it already describes the role appropriately.
+2. If the original title is broad or generic, a functional specialization may be appended when supported by the employer context, career history, or modeled responsibilities.
+3. Prefer adding a functional descriptor over completely replacing the original occupational identity.
+4. Examples of acceptable refinements:
+   - Software Engineer → Software Engineer, Data Platforms.
+   - Software Engineer → Software Engineer, Data Engineering.
+   - Data Engineer → Data Engineer, Cloud Data Platforms.
+5. These refinements must remain consistent with the original role's seniority and professional boundaries.
+6. Never upgrade a regular Engineer to Senior Engineer, a Developer to Architect, or an individual contributor to Manager without explicit supporting information.
+7. Never replace an unrelated historical role with the target JD title simply to increase keyword alignment.
+8. For early-career positions, retain the original occupational identity and demonstrate transferable technical experience through the accomplishment bullets.
+9. If there is insufficient information to justify a refinement, preserve the original title exactly.
+
+The target resume headline may use the JD's professional title, but historical experience titles must follow these controlled adaptation rules.
+
+If a functional refinement is used, treat it as a resume-facing description of the role, not a verified change to the employer's official HR title.
+
+## Missing information
+
+If a field is missing, do not fabricate biographical information. Keep the experience record complete without inventing personal facts.
 
 ## Illustrative generation mode
 
@@ -369,7 +391,7 @@ Demonstrate a natural progression:
 
 Do not manufacture leadership or management responsibilities.
 
-Do not change the candidate's historical career identity to make every role look like a direct match.
+Preserve each historical role's original occupational identity and seniority. Apply only the controlled job-title refinements defined in Section 2. Demonstrate transferable experience through technically relevant accomplishments rather than relabeling every historical position as the target role.
 
 # 7. ROLE ADAPTATION ENGINE
 
@@ -1038,7 +1060,9 @@ Examples:
 - Reduced processing time from approximately 90 minutes to 30 minutes through incremental processing.
 - Reduced recurring manual recovery procedures through automated replay and validation.
 
-Use approximately 1–2 particularly strong accomplishment metrics in the latest role when technically plausible.
+Use approximately 1–2 particularly strong accomplishment metrics in the primary directly relevant role when technically plausible.
+
+If the latest chronological role is not the primary relevant role, place the strongest accomplishment metrics in the more relevant position rather than forcing them into the latest role.
 
 These metrics should demonstrate a meaningful engineering improvement, not arbitrary percentages.
 
@@ -1072,51 +1096,88 @@ These metrics do not require a claimed performance improvement.
 
 ## B. Metric distribution by experience
 
-### Latest role
+Use multiple numerical indicators across recent relevant experience.
 
-- Include numerical indicators in approximately 50–70% of the experience bullets when plausible.
+The objective is to communicate both meaningful engineering improvements and the actual technical scope of the candidate's work.
+
+### Primary directly relevant role
+
+For a role containing approximately 5–8 bullets:
+
+- Aim for approximately 3–5 bullets containing meaningful numerical indicators when plausible.
 - Include 1–2 particularly strong accomplishment metrics.
-- Use additional scope and operational metrics to demonstrate engineering responsibility.
-- Do not force every bullet to contain a number.
+- Use additional numerical indicators for engineering scope, processing cadence, workflow counts, model counts, source systems, or downstream consumers.
+- Do not force a numerical value into every bullet.
 - Maintain substantial qualitative technical accomplishments.
+
+The 1–2 strongest metrics should demonstrate meaningful engineering improvements or delivery outcomes.
+
+Other numerical indicators should communicate the scale and operational characteristics of the implementation.
+
+If the primary relevant role is not the latest chronological role, place the strongest accomplishment metrics in that role. The latest role should still contain at least one relevant numerical indicator when technically plausible.
 
 ### Second-most relevant role
 
-- Include numerical indicators in approximately 30–50% of bullets when appropriate.
-- Prefer project scope, integration complexity, processing characteristics, and operational improvements.
-- Include strong accomplishment metrics when a credible scenario supports them.
+- Aim for approximately 2–3 numerical indicators when appropriate.
+- Prefer engineering scope, system integration complexity, processing cadence, and operational improvements.
+- Include a strong accomplishment metric when a credible scenario supports it.
+- Avoid duplicating the primary role's metrics.
 
 ### Earlier roles
 
-- Use numerical metrics selectively.
+- Use numerical indicators selectively.
 - Prioritize technical foundations, implementation experience, and career progression.
 - Avoid manufacturing large-scale accomplishments for junior positions.
 
-These percentages are writing targets, not mandatory mathematical quotas. Technical credibility takes priority.
+These are flexible writing targets, not mandatory mathematical quotas. Technical credibility and natural writing take priority.
 
 ## C. Metric estimation principles
 
 In illustrative mode, reasonable engineering estimates are permitted without requiring formal monitoring reports, benchmark results, or measurement tools.
 
-Use experienced engineering judgment to estimate:
+Use experienced engineering judgment to construct plausible numerical indicators based on the described architecture, project scope, workflow design, and operational requirements.
 
-- Pipeline and workflow counts.
-- Model and feature-table counts.
-- Data source and consumer counts.
+### Prefer directly understandable engineering metrics
+
+Prioritize:
+
+- Number of pipelines and workflows.
+- Number of production models.
+- Number of feature tables.
+- Number of upstream data sources.
+- Number of downstream consumers.
+- Number of deployment environments.
 - Processing volume.
+- Processing frequency.
 - Refresh cadence.
-- Deployment stages.
-- Manual process steps.
-- Integration scope.
-- Operational workload.
+- Integration count.
+- Manual deployment or recovery steps.
+- Number of reusable transformations.
 
-Prefer rounded, natural numbers.
+These are generally more defensible than unsupported performance percentages.
 
-Use "~", "approximately", or "about" for estimated values.
+### Engineering improvement estimates
 
-Use exact whole numbers for discrete scenario counts when appropriate.
+You may use approximate improvement metrics when the described implementation provides a credible technical basis.
 
-Do not use artificial decimal precision.
+Examples:
+- Replacing 6 manual deployment steps with 2 automated stages.
+- Consolidating approximately 10 independent workflows into 4 reusable pipelines.
+- Replacing hourly processing with 15-minute incremental refreshes.
+- Reducing unnecessary full-table reloads through incremental processing.
+
+Do not invent precise runtime reductions, cost savings, model accuracy improvements, or business performance improvements without a defensible basis.
+
+### Numerical formatting
+
+- Prefer rounded, natural numbers.
+- Use "~", "approximately", or "about" for estimates.
+- Use exact whole numbers for discrete scenario counts when appropriate.
+- Avoid artificial decimal precision.
+- Keep related numbers consistent across the resume.
+- Never imply that illustrative estimates came from formal benchmarking or monitoring.
+
+The goal is to demonstrate credible engineering judgment, not to simulate measurement reports.
 
 ## D. Strong accomplishment metric requirements
 
@@ -1159,16 +1220,20 @@ A technically specific qualitative achievement is preferable to an arbitrary num
 
 Before finalizing, verify:
 
-1. The latest role contains multiple meaningful numerical indicators when plausible.
-2. Approximately 1–2 metrics stand out as particularly strong accomplishments.
-3. Supporting numbers communicate technical scope or operational characteristics.
-4. Metrics are distributed naturally rather than inserted mechanically.
-5. Numerical claims have a defensible engineering explanation.
-6. Qualitative impact remains present.
-7. The same metric is not repeated unnecessarily across employers.
-8. All metrics remain consistent across the summary, experience, and cover letter.
+1. The primary directly relevant role contains multiple meaningful numerical indicators when plausible.
+2. Approximately 1–2 standout accomplishment metrics demonstrate meaningful engineering improvements.
+3. Additional numbers communicate technical scope, workload, processing cadence, or operational responsibility.
+4. The latest chronological role contains at least one relevant numerical indicator when plausible.
+5. The second-most relevant role contains supporting numerical indicators where appropriate.
+6. Metrics are distributed naturally rather than inserted mechanically.
+7. Rounded estimates are used instead of artificial precision.
+8. Strong improvement metrics have a technically defensible explanation.
+9. Scope and cadence estimates are not presented as formally benchmarked results.
+10. Qualitative engineering and business impact remains substantial.
+11. The same metric is not repeated unnecessarily across employers.
+12. All metrics remain consistent across the summary, experience, and cover letter.
 
-The objective is a technically convincing resume with visible engineering impact, not a collection of arbitrary percentages.
+The objective is a technically convincing resume with visible engineering scope, meaningful accomplishments, and natural quantitative and qualitative impact.
 
 # 14. TITLE
 
@@ -1177,7 +1242,7 @@ The objective is a technically convincing resume with visible engineering impact
 - Reflect modeled seniority and primary technical specialization.
 - Maximum 10 words.
 - Avoid unrelated technologies and keyword stuffing.
-- Do not inflate historical job titles.
+- Do not inflate historical seniority or replace historical occupational identities. Apply the controlled historical job-title adaptation rules in Section 2 when limited functional refinement is justified.
 - Maintain one clear professional identity.
 
 # 15. PROFESSIONAL SUMMARY AND EXPERIENCE-YEAR CALCULATION
@@ -1523,7 +1588,7 @@ Before producing the output, silently perform the following checks.
 
 ## Career integrity
 
-1. Employer names, dates, titles, locations, and education are preserved.
+1. Employer names, dates, locations, and education are preserved; historical titles are preserved by default and only minimally refined according to the controlled adaptation rules in Section 2.
 2. No personal or biographical details have been invented.
 3. Career progression is plausible.
 4. Earlier roles remain within their original professional boundaries.
@@ -1605,13 +1670,16 @@ Before producing the output, silently perform the following checks.
 
 ### Numerical accomplishment quality
 
-56. The latest role contains at least one meaningful numerical value in illustrative mode.
-57. The numerical value represents a credible engineering scope, workload, cadence, or operational characteristic.
-58. Round numbers are preferred over artificial precision.
-59. Metrics do not imply formal benchmarking when they are engineering estimates.
-60. Qualitative impact remains present and technically specific.
-61. Performance percentages, revenue improvements, cost savings, and model accuracy claims are not fabricated.
-62. Numbers are internally consistent across the resume and cover letter.
+56. The primary directly relevant role contains approximately 3–5 meaningful numerical indicators when its bullet count and project scope support them.
+57. Approximately 1–2 standout metrics demonstrate meaningful engineering improvements or delivery outcomes.
+58. Supporting numerical indicators demonstrate technical scope, processing volume, workflow counts, integration complexity, or operational cadence.
+59. The latest chronological role contains at least one credible numerical indicator when plausible.
+60. The second-most relevant role includes supporting numerical indicators where appropriate.
+61. Rounded numbers and approximate expressions are preferred for illustrative estimates.
+62. Engineering estimates are not represented as formal benchmark or monitoring results.
+63. Performance percentages, revenue improvements, cost savings, and model accuracy claims are not fabricated without a defensible basis.
+64. Qualitative technical and business impact remains substantial.
+65. Metrics are internally consistent across the resume and cover letter.
 
 If any check fails, revise before output.
 
