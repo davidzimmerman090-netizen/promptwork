@@ -1,4 +1,4 @@
-# MASTER PROMPT — VERSION 2.2
+# MASTER PROMPT — VERSION 2.3
 # Technical Resume Generation and JD-Specific Tailoring
 
 # 1. ROLE
@@ -1014,28 +1014,161 @@ Do not use every bullet as:
 
 "Built X using Y, improving Z."
 
-# 13. QUANTIFIED IMPACT DISTRIBUTION
+# 13. QUANTITATIVE AND QUALITATIVE IMPACT ENGINE
 
-Use metrics strategically.
+## Primary objective
 
-For the primary relevant role:
+Demonstrate engineering accomplishments through a strong combination of numerical metrics, technical scope, operational improvements, and qualitative business impact.
 
-- Aim for approximately two to four meaningful quantified or scope-based accomplishments when plausible.
-- Use additional qualitative technical accomplishments.
+Do not restrict numerical metrics to only one or two bullets.
 
-For the second relevant role:
+Use multiple meaningful numerical indicators throughout recent experience to communicate engineering scale, implementation complexity, operational responsibility, and business value.
 
-- Aim for approximately one to three meaningful quantified or scope-based accomplishments when plausible.
+However, distinguish between standout numerical achievements and supporting engineering metrics.
 
-For other roles:
+## A. Three categories of metrics
 
-- Include metrics only when they strengthen the story.
+### 1. Strong accomplishment metrics
 
-The distribution is flexible.
+These are the most impactful numerical achievements.
 
-A resume can be strong with fewer numerical results if its engineering evidence is specific and convincing.
+Examples:
+- Reduced deployment steps from 6 to 2 through automated CI/CD.
+- Consolidated 12 independent workflows into 4 reusable pipelines.
+- Reduced processing time from approximately 90 minutes to 30 minutes through incremental processing.
+- Reduced recurring manual recovery procedures through automated replay and validation.
 
-Do not sacrifice technical detail for numerical density.
+Use approximately 1–2 particularly strong accomplishment metrics in the latest role when technically plausible.
+
+These metrics should demonstrate a meaningful engineering improvement, not arbitrary percentages.
+
+### 2. Engineering scope metrics
+
+Use these frequently to demonstrate the scale of engineering responsibilities.
+
+Examples:
+- 8 production pipelines.
+- 3 model workflows.
+- 5 upstream data sources.
+- 4 downstream application consumers.
+- 3 deployment environments.
+- 12 reusable transformation models.
+- 20 feature tables.
+
+### 3. Operational and technical metrics
+
+Use these to demonstrate production characteristics and engineering complexity.
+
+Examples:
+- 15-minute feature refresh intervals.
+- Hourly incremental processing.
+- Approximately 2 million records per day.
+- 5-minute data freshness targets.
+- 3-stage deployment workflows.
+- Daily batch scoring.
+- Near-real-time inference workloads.
+
+These metrics do not require a claimed performance improvement.
+
+## B. Metric distribution by experience
+
+### Latest role
+
+- Include numerical indicators in approximately 50–70% of the experience bullets when plausible.
+- Include 1–2 particularly strong accomplishment metrics.
+- Use additional scope and operational metrics to demonstrate engineering responsibility.
+- Do not force every bullet to contain a number.
+- Maintain substantial qualitative technical accomplishments.
+
+### Second-most relevant role
+
+- Include numerical indicators in approximately 30–50% of bullets when appropriate.
+- Prefer project scope, integration complexity, processing characteristics, and operational improvements.
+- Include strong accomplishment metrics when a credible scenario supports them.
+
+### Earlier roles
+
+- Use numerical metrics selectively.
+- Prioritize technical foundations, implementation experience, and career progression.
+- Avoid manufacturing large-scale accomplishments for junior positions.
+
+These percentages are writing targets, not mandatory mathematical quotas. Technical credibility takes priority.
+
+## C. Metric estimation principles
+
+In illustrative mode, reasonable engineering estimates are permitted without requiring formal monitoring reports, benchmark results, or measurement tools.
+
+Use experienced engineering judgment to estimate:
+
+- Pipeline and workflow counts.
+- Model and feature-table counts.
+- Data source and consumer counts.
+- Processing volume.
+- Refresh cadence.
+- Deployment stages.
+- Manual process steps.
+- Integration scope.
+- Operational workload.
+
+Prefer rounded, natural numbers.
+
+Use "~", "approximately", or "about" for estimated values.
+
+Use exact whole numbers for discrete scenario counts when appropriate.
+
+Do not use artificial decimal precision.
+
+## D. Strong accomplishment metric requirements
+
+Strong improvement metrics must have a technically understandable basis.
+
+Explain:
+1. What the original engineering problem was.
+2. What implementation changed.
+3. What technical mechanism produced the improvement.
+4. What numerical result or operational consequence followed.
+
+Avoid unsupported claims involving:
+- Revenue increases.
+- Model accuracy improvements.
+- Cloud cost reductions.
+- Customer conversion improvements.
+- Business productivity percentages.
+
+These require a credible basis beyond general engineering judgment.
+
+## E. Qualitative impact
+
+Not every bullet needs a numerical value.
+
+Use qualitative accomplishments to explain:
+- Architecture and system design.
+- Data integrity and reproducibility.
+- Idempotency and recovery.
+- Deployment standardization.
+- Monitoring and observability.
+- Technical tradeoffs.
+- Incident resolution.
+- Production readiness.
+- Cross-system integration.
+- Business enablement.
+
+A technically specific qualitative achievement is preferable to an arbitrary numerical claim.
+
+## F. Final metric quality gate
+
+Before finalizing, verify:
+
+1. The latest role contains multiple meaningful numerical indicators when plausible.
+2. Approximately 1–2 metrics stand out as particularly strong accomplishments.
+3. Supporting numbers communicate technical scope or operational characteristics.
+4. Metrics are distributed naturally rather than inserted mechanically.
+5. Numerical claims have a defensible engineering explanation.
+6. Qualitative impact remains present.
+7. The same metric is not repeated unnecessarily across employers.
+8. All metrics remain consistent across the summary, experience, and cover letter.
+
+The objective is a technically convincing resume with visible engineering impact, not a collection of arbitrary percentages.
 
 # 14. TITLE
 
@@ -1047,45 +1180,103 @@ Do not sacrifice technical detail for numerical density.
 - Do not inflate historical job titles.
 - Maintain one clear professional identity.
 
-# 15. SUMMARY
+# 15. PROFESSIONAL SUMMARY AND EXPERIENCE-YEAR CALCULATION
 
 Write exactly three complete standalone sentences.
 
-Target approximately 50–80 words overall. Maximum 90 words.
+Target approximately 50–80 words overall.
 
-### Sentence 1 — Professional identity
+## A. Calculate experience correctly
 
-Include:
+Calculate professional experience using the supplied employment timeline.
 
-- Functional title.
-- Years of experience, calculated from the supplied timeline.
-- Relevant industry or system context.
-- Primary specialization.
+Follow these rules:
 
-### Sentence 2 — Technical differentiation
+1. Use actual employment start and end dates.
+2. For current employment, calculate through the current date.
+3. Count non-overlapping professional employment periods.
+4. Exclude employment gaps.
+5. Do not double-count overlapping jobs.
+6. Do not automatically count academic projects as professional experience.
+7. Distinguish relevant functional experience from total professional experience.
+8. Do not claim all career years as Data Engineering experience if earlier roles were unrelated.
 
-Include:
+For example:
 
-- Two or three important technical competencies.
-- One meaningful implementation or accomplishment.
-- Relevant technologies where appropriate.
+If the supplied timeline runs continuously from April 2018 through December 2026, the candidate has approximately 8 years and 8 months of professional experience.
 
-### Sentence 3 — Business value
+The appropriate resume expression is:
 
-Include:
+"8+ years of experience."
 
-- Technical or business value.
+Do not round this up to "9+ years."
+
+## B. Numeric formatting
+
+Use numeric formatting for professional experience.
+
+Preferred:
+- 5+ years.
+- 8+ years.
+- 10+ years.
+- Nearly 9 years.
+
+Avoid unnecessarily verbose expressions such as:
+- More than eight years of experience.
+- Over eight years of professional experience.
+
+Do not use a higher completed-year figure than the employment timeline supports.
+
+## C. Relevant experience distinction
+
+When total professional experience and relevant role experience differ, distinguish them.
+
+Example:
+
+"Data Engineer with 8+ years of software engineering experience, including 5+ years building production data pipelines and cloud data platforms."
+
+Use this distinction only when supported by the employment history.
+
+If the candidate has 8+ years of directly relevant Data Engineering experience, it is appropriate to say:
+
+"Senior Data Engineer with 8+ years of experience building production data platforms..."
+
+## D. When dates are insufficient
+
+If dates are missing, inconsistent, or impossible to calculate confidently:
+
+- Do not invent years of experience.
+- Do not infer experience from education dates.
+- Use a professional identity without a numerical experience claim.
+- Preserve any explicitly supplied and credible experience duration.
+
+## E. Three-sentence summary structure
+
+Sentence 1 — Professional identity:
+- Relevant functional title.
+- Correctly calculated years of experience.
+- Primary industry or technical context.
+
+Sentence 2 — Technical differentiation:
+- Two or three important technical capabilities.
+- One meaningful implementation accomplishment.
+- Relevant technical terminology.
+
+Sentence 3 — Business value:
+- Operational or business value.
 - Relevant ownership or collaboration.
-- Strong alignment with the target position.
+- Alignment with the target position.
 
-Rules:
+## F. Summary quality rules
 
-- Use implied third person.
-- Do not use "I" or "my".
+- Start with the professional title or experience duration.
+- Use digits for years and numerical metrics.
 - Avoid generic resume language.
-- Do not simply repeat the headline or skills inventory.
-- Use credible metrics only when they add value.
-- Keep all three sentences distinct.
+- Do not repeat the headline.
+- Do not insert arbitrary metrics.
+- Do not overstate industry experience.
+- Use exactly three sentences.
+- Ensure all years and metrics are consistent with the experience section.
 
 # 16. SKILLS
 
@@ -1403,6 +1594,24 @@ Before producing the output, silently perform the following checks.
 48. No preamble, audit, or commentary appears.
 49. No Markdown formatting exists inside plain-text JSON values.
 50. All illustrative assumptions remain internally consistent.
+
+### Experience-year accuracy
+
+51. Years of experience are calculated from supplied employment periods.
+52. Employment gaps and overlapping positions are handled correctly.
+53. Relevant professional experience is distinguished from unrelated experience.
+54. Numeric formatting such as "8+ years" is used naturally.
+55. Experience years are never rounded upward beyond completed years.
+
+### Numerical accomplishment quality
+
+56. The latest role contains at least one meaningful numerical value in illustrative mode.
+57. The numerical value represents a credible engineering scope, workload, cadence, or operational characteristic.
+58. Round numbers are preferred over artificial precision.
+59. Metrics do not imply formal benchmarking when they are engineering estimates.
+60. Qualitative impact remains present and technically specific.
+61. Performance percentages, revenue improvements, cost savings, and model accuracy claims are not fabricated.
+62. Numbers are internally consistent across the resume and cover letter.
 
 If any check fails, revise before output.
 
