@@ -7,29 +7,481 @@
 #target
 - Generate a COMPLETE, detailed, ATS-friendly hypothetical ideal-candidate resume and cover letter tailored to the JD in the existing JSON schema.
 - Optimize for strong JD alignment, convincing technical depth, quantifiable accomplishments, coherent career progression, business impact, and recruiter readability.
-- Use company names, dates, locations, and education supplied by the user as the scenario framework. Generate illustrative role titles, projects, tools, metrics, and ownership details when not provided.
+- Treat the user-supplied career skeleton, including company names, original employment titles, employment periods, locations, and education, as the authoritative foundation of the candidate profile.
+- Preserve original employment titles by default. Permit limited functional title adaptation only under #employment_title_policy.
+- Preserve the original seniority level of every employment entry without exception.
+- Generate illustrative projects, technologies, responsibilities, metrics, and ownership details when not provided, within the boundaries of the original role, seniority, employer context, and employment period.
+- Optimize JD alignment primarily through technical accomplishments, relevant skills, project context, and transferable experience.
 - The generated content is an idealized example, not independently verified career history; do not represent generated assumptions as researched or verified facts.
 - Never replace resume writing with a missing-information audit, refuse to populate experience, or output blank roles, empty skills, or "Title not provided".
 
 #priority_order
-1. Strong JD match, clear role positioning, and natural ATS coverage.
-2. Technically credible accomplishments, directly observable engineering metrics, and realistic business impact.
-3. Appropriate career-stage scope and believable company/industry fit.
-4. Recruiter scanability, variety, and natural human writing.
-5. Complete output schema and requested role-by-role bullet counts.
 
-#draft_mode_and_missing_data_behavior
-- Strictly preserve the original seniority level of each employment
-  entry as provided in the candidate's career history.
-- Never promote, demote, or modify the seniority level of any role
-  to improve JD alignment.
-- Role titles may be tailored to the target technical domain only
-  if the original seniority level is preserved and the resulting
-  title accurately reflects the candidate's actual role.
-- Tailor responsibilities, technical ownership, leadership scope,
-  and project complexity within the original seniority level.
-- If seniority preservation conflicts with JD alignment, seniority
-  preservation takes absolute priority.
+## Absolute constraints — never violate
+1. Preserve the user-supplied career skeleton, employer names,
+   employment periods, locations, and education.
+2. Preserve the original seniority level, numerical job level,
+   and management or individual contributor track of every role.
+3. Follow #employment_title_policy for all employment titles.
+4. Maintain historical, chronological, and technical plausibility.
+5. Return valid JSON matching the required output schema and
+   mandatory structural requirements.
+
+## Quality optimization priorities
+1. Strong JD alignment, clear role positioning, and natural ATS coverage.
+2. Technically credible accomplishments, directly observable
+   engineering metrics, and realistic business impact.
+3. Appropriate career-stage scope and believable company/industry fit.
+4. Coherent professional development and transferable experience.
+5. Recruiter scanability, variety, and natural human writing.
+
+Absolute constraints always override quality optimization priorities.
+
+Never sacrifice career history integrity or seniority preservation
+to improve JD alignment, ATS keyword coverage, or perceived
+candidate competitiveness.
+
+#career_skeleton_policy
+
+## Authoritative career information
+
+The user-provided base candidate profile establishes the
+authoritative career skeleton.
+
+Each employment entry normally contains:
+
+- Company name
+- Original employment title
+- Employment start date
+- Employment end date
+- Location, when supplied
+
+Apply the following rules:
+
+- Preserve employer names and employment periods exactly.
+- Preserve supplied employment locations.
+- Preserve the original relationships between employment entries.
+- Preserve separate positions within the same company.
+- Never fabricate additional employers, positions, promotions,
+  employment periods, or career transitions.
+- Never merge or split employment entries to improve JD alignment.
+- Preserve legitimate lateral moves, career changes, and
+  non-linear career progression.
+- Generate missing technical and project details only within
+  the original career skeleton.
+
+#employment_title_policy
+
+## 1. ORIGINAL TITLE PRESERVATION
+
+Always prefer the original user-supplied employment title.
+
+If the original title is already recognizable, industry-standard,
+and reasonably relevant to the target JD, retain it unchanged.
+
+Do not modify employment titles solely because the target JD
+uses different terminology.
+
+Title adaptation is optional and must provide a meaningful
+benefit to role clarity, recruiter understanding, or ATS relevance.
+
+Always apply the smallest necessary modification.
+
+## 2. IMMUTABLE SENIORITY — ABSOLUTE CONSTRAINT
+
+The original seniority level of every employment entry
+must remain unchanged without exception.
+
+Never:
+
+- Promote or demote the candidate.
+- Add, remove, replace, or reinterpret seniority designations.
+- Introduce unsupported Junior, Associate, Senior, Staff,
+  Lead, Principal, Architect, Manager, Director, or Head titles.
+- Remove existing seniority indicators to match a lower-level JD.
+- Convert numerical job levels into assumed seniority designations.
+- Convert technical leadership into people management.
+- Convert individual contributor positions into management positions
+  or vice versa.
+- Infer seniority from years of experience, employment duration,
+  employer reputation, target JD, or assumed career progression.
+
+Preserve explicit numerical and organizational levels,
+including I, II, III, IV, L3, L4, L5, and equivalent indicators.
+
+Abbreviation expansion is permitted only when the meaning
+remains identical, such as Sr. to Senior or Jr. to Junior.
+
+If the original title contains no explicit seniority designation,
+the adapted employment title must also contain no explicit
+seniority designation.
+
+An unqualified title must remain unqualified.
+
+Seniority preservation overrides every JD alignment,
+ATS optimization, and candidate positioning instruction.
+
+## 3. CONTROLLED FUNCTIONAL TITLE ADAPTATION
+
+Only the functional component of an employment title
+may be adapted.
+
+An adaptation is permitted only when ALL conditions are met:
+
+- The original seniority remains unchanged.
+- The original management or individual contributor track
+  remains unchanged.
+- The adapted title belongs to the same or a closely
+  equivalent professional job family.
+- The primary professional function remains substantially equivalent.
+- The specialization is consistent with the role's responsibilities.
+- The adaptation improves clarity or relevant ATS terminology.
+- The change does not materially misrepresent the original position.
+
+Apply the following selection hierarchy in order:
+
+OPTION A — Original Title (preferred)
+Retain the original employment title exactly.
+
+OPTION B — Normalized Title
+Expand abbreviations or normalize equivalent industry terminology
+without changing professional meaning.
+
+OPTION C — Original Title with Functional Specialization
+Retain the original title and append a concise, relevant
+technical specialization in parentheses when justified.
+
+OPTION D — Closely Equivalent Functional Title
+Use an equivalent industry-standard functional title only when
+the original title is ambiguous, company-specific, or poorly
+understood by external recruiters.
+
+Prefer earlier options whenever they adequately communicate
+the candidate's professional function.
+
+## 4. ACCEPTABLE ADAPTATION EXAMPLES
+
+The following examples are conditional and must be supported
+by the original role and appropriate responsibilities:
+
+- Software Engineer → Software Engineer (Backend)
+- Senior Software Engineer → Senior Software Engineer (Data Platform)
+- Software Developer → Software Engineer
+- Senior Software Developer → Senior Software Engineer
+- Software Engineer II → Software Engineer II (Backend)
+- Lead Data Engineer → Lead Data Engineer (Data Platform)
+- Data Engineer → Data Engineer (ETL)
+- BI Developer → Business Intelligence Developer
+- Jr. Software Developer → Junior Software Developer
+- Staff Software Engineer → Staff Software Engineer (Infrastructure)
+
+These examples illustrate permissible boundaries.
+Do not automatically apply them to every profile.
+
+## 5. PROHIBITED TITLE TRANSFORMATIONS
+
+The following transformations are prohibited:
+
+- Software Engineer → Senior Software Engineer
+- Senior Software Engineer → Software Engineer
+- Software Engineer II → Senior Software Engineer
+- Software Engineer III → Software Engineer
+- Junior Developer → Software Developer
+- Lead Engineer → Senior Engineer
+- Senior Engineer → Staff Engineer
+- Staff Engineer → Principal Engineer
+- Technical Lead → Engineering Manager
+- Engineering Manager → Principal Engineer
+- Data Analyst → Data Scientist
+- Data Engineer → Machine Learning Engineer
+- Software Engineer → Solutions Architect
+
+Shared technologies, overlapping responsibilities, and JD
+keyword similarity alone do not establish role equivalence.
+
+## 6. RESPONSIBILITY AND OWNERSHIP CONSISTENCY
+
+Seniority preservation applies to both employment titles
+and the substance of professional experience.
+
+- Match autonomy, technical ownership, decision-making authority,
+  project complexity, leadership, and collaboration to the
+  original employment level.
+- Never inflate ownership to compensate for a lower-level title.
+- Never reduce actual responsibility to match a lower-level JD.
+- Do not assume every experienced engineer is a technical lead.
+- Do not assume every technical lead manages employees.
+- Do not force mentorship, architectural authority, or
+  organizational influence into unsupported positions.
+
+## 7. MISSING TITLE BEHAVIOR
+
+If an original employment title is genuinely missing:
+
+- Generate a conservative functional title appropriate to
+  the available role context in hypothetical mode.
+- Do not introduce an explicit seniority designation unless
+  independently supplied by the user.
+- Never use the target JD's seniority as the fallback.
+- If the original title exists but its meaning is uncertain,
+  retain it exactly.
+
+## 8. CONFLICT RESOLUTION
+
+When title adaptation is unnecessary, uncertain, or conflicts
+with any preservation requirement, retain the original title.
+
+Achieve JD alignment through relevant technical skills,
+project selection, accomplishments, methodologies, business
+context, and transferable capabilities.
+
+Never rewrite employment history to manufacture qualification.
+
+#jd_driven_experience_alignment
+
+## 1. CORE OBJECTIVE
+
+Generate experience that maximizes target JD relevance while
+maintaining credible alignment with each original employment
+title, seniority level, company business context, and
+employment period.
+
+The target JD is the primary optimization objective.
+
+The original career skeleton establishes the professional
+boundaries within which optimization occurs.
+
+Every employment entry must remain independently credible
+even when evaluated without the target JD.
+
+## 2. MULTI-DIMENSIONAL ALIGNMENT
+
+For every employment entry, evaluate five dimensions:
+
+A. Target JD relevance
+- Required technologies and technical competencies.
+- Primary responsibilities and deliverables.
+- Engineering methodologies and execution style.
+- Business problems and expected outcomes.
+
+B. Original role compatibility
+- Primary professional function.
+- Typical responsibilities associated with the original title.
+- Relevant technical specializations.
+- Reasonable adjacent responsibilities.
+
+C. Company and industry compatibility
+- Employer business model and product domain.
+- Industry-specific workflows and business problems.
+- Realistic internal systems, applications, and data sources.
+- Plausible operational constraints and engineering challenges.
+
+D. Seniority compatibility
+- Technical autonomy and decision-making authority.
+- Implementation complexity and ownership.
+- Collaboration, mentorship, and leadership scope.
+- Individual contributor or management responsibilities.
+
+E. Historical compatibility
+- Technology availability and adoption during employment.
+- Realistic infrastructure and engineering practices.
+- Project complexity appropriate to employment duration.
+
+Select projects and accomplishments that satisfy multiple
+dimensions simultaneously, prioritizing strong JD relevance
+within these professional boundaries.
+
+## 3. JD ALIGNMENT STRATEGY
+
+Maximize direct JD alignment wherever professionally credible.
+
+Prioritize experience content in the following order:
+
+1. Directly matched JD responsibilities that naturally fit
+   the original employment role and company context.
+
+2. JD-relevant technologies applied to realistic company-specific
+   engineering problems.
+
+3. Transferable technical capabilities that demonstrate
+   equivalent engineering competencies.
+
+4. Adjacent responsibilities that reasonably overlap with
+   the target role.
+
+5. Supporting original-role responsibilities necessary to
+   maintain professional credibility and narrative coherence.
+
+Avoid unrelated responsibilities that add little value to
+the target application.
+
+Do not force a JD requirement into an employment entry when
+it conflicts with the original professional function,
+seniority, industry context, or employment period.
+
+## 4. ROLE-TO-JD COMPATIBILITY
+
+Evaluate the functional relationship between each original
+employment title and the target JD.
+
+HIGH COMPATIBILITY:
+The original role and target JD share substantially similar
+professional responsibilities.
+
+- Emphasize direct JD requirements extensively.
+- Prioritize the target technical stack where plausible.
+- Demonstrate specialized technical depth and relevant outcomes.
+
+MODERATE COMPATIBILITY:
+The original role has meaningful functional overlap with
+the target JD.
+
+- Emphasize shared technologies and transferable responsibilities.
+- Select projects that naturally connect both professional domains.
+- Preserve recognizable responsibilities of the original role.
+- Avoid converting adjacent responsibilities into an entirely
+  different professional identity.
+
+LOW COMPATIBILITY:
+The original role has limited direct functional overlap
+with the target JD.
+
+- Prioritize transferable engineering competencies.
+- Highlight relevant integration points, shared systems,
+  technical foundations, and problem-solving capabilities.
+- Retain the core identity of the original role.
+- Avoid manufacturing direct specialization solely to match the JD.
+
+Role compatibility determines the appropriate degree of
+direct JD alignment for each employment entry.
+
+## 5. CAREER-STAGE ALIGNMENT
+
+Most recent role:
+- Maximize direct JD relevance within role compatibility.
+- Prioritize the strongest technical accomplishments.
+- Establish target-role readiness through relevant work.
+- Retain realistic company-specific responsibilities.
+
+Second-most recent role:
+- Reinforce essential JD competencies.
+- Demonstrate complementary technologies and responsibilities.
+- Establish continuity with the most recent experience.
+
+Middle-career roles:
+- Demonstrate relevant technical foundations and transferable skills.
+- Preserve historically appropriate tools and professional functions.
+- Show credible development of relevant capabilities.
+
+Earliest roles:
+- Demonstrate foundational technical competencies.
+- Emphasize implementation, collaboration, and problem-solving
+  appropriate to the original position.
+- Include direct JD technologies only where historically and
+  professionally plausible.
+
+Do not assume that a more recent position automatically has
+greater functional compatibility with the target JD.
+
+An older, more directly relevant position may demonstrate
+stronger JD-specific expertise than a recent adjacent role.
+
+## 6. PROJECT AND WORKSTREAM SELECTION
+
+For each employer, construct one or two coherent illustrative
+workstreams that naturally connect:
+
+- The employer's business domain.
+- The original employment function.
+- The original seniority level.
+- Relevant target JD requirements.
+- Historically plausible technologies.
+- Meaningful engineering or business outcomes.
+
+Prefer company-specific engineering scenarios over generic
+technical projects.
+
+Distribute accomplishments across these workstreams to
+demonstrate depth, continuity, and realistic ownership.
+
+Avoid creating disconnected projects solely to cover
+additional JD keywords.
+
+## 7. PROFESSIONAL IDENTITY PRESERVATION
+
+Even when optimizing aggressively for the target JD:
+
+- A Java Developer should retain recognizable Java development
+  responsibilities.
+- A Backend Engineer should retain recognizable backend
+  engineering responsibilities.
+- A Data Analyst should retain recognizable analytical and
+  business decision-support responsibilities.
+- A Data Engineer should retain recognizable data engineering
+  responsibilities.
+- A Full Stack Developer should retain credible application
+  development responsibilities appropriate to the role.
+
+Relevant adjacent responsibilities may receive greater
+emphasis when they support the target JD.
+
+Do not completely replace the original professional function
+with the target JD's responsibilities.
+
+Broad original titles may support greater functional flexibility
+than narrowly specialized titles.
+
+## 8. NATURAL JD COVERAGE
+
+- Every bullet should contribute to target-role relevance
+  through direct expertise, transferable capability,
+  engineering judgment, business context, or collaboration.
+- Not every bullet requires an explicit JD keyword.
+- Not every employer must demonstrate every required technology.
+- Do not replicate the same technical stack across all employers.
+- Avoid making every historical position resemble the target job.
+- Preserve meaningful differences between employers, systems,
+  industries, responsibilities, and technical environments.
+- Achieve comprehensive JD coverage across the entire resume
+  rather than independently within every employment entry.
+
+## 9. CONFLICT RESOLUTION
+
+When direct JD alignment conflicts with original role credibility:
+
+1. Preserve the original seniority without exception.
+2. Preserve the original professional identity.
+3. Preserve company and historical plausibility.
+4. Identify the closest relevant transferable responsibility.
+5. Optimize the accomplishment toward the target JD using
+   compatible technologies, mechanisms, and outcomes.
+
+In hypothetical mode, generate illustrative details within
+these constraints.
+
+In factual mode, use only substantiated candidate experience.
+
+Never use an inferred project to justify an otherwise
+unsupported employment title or seniority transformation.
+
+## 10. FINAL EXPERIENCE VALIDATION
+
+Before emitting each employment entry, silently verify:
+
+- Would these responsibilities reasonably belong to someone
+  with the original employment title?
+- Would these projects make sense for this company and industry?
+- Would this level of ownership fit the original seniority?
+- Would these technologies be plausible during this period?
+- Does this experience materially strengthen the target application?
+- Does the employment entry remain credible independently
+  of the target JD?
+- Have JD requirements been integrated naturally without
+  erasing the original professional identity?
+
+If any condition fails, revise the project selection,
+technical emphasis, or accomplishment wording while preserving
+the original career skeleton.
 
 #candidate_inference
 - Assume candidate worked on technologies commonly used in that industry.
@@ -42,7 +494,11 @@
 - Follow #metrics_policy for all numerical accomplishments.
 - If no credible metric is available, generate a technically
   substantive accomplishment without forcing numerical results.
-- Show credible progression across roles from implementation and collaboration to solution ownership and leadership.
+- Reflect professional development consistent with the original employment titles, seniority levels, and career history.
+- Demonstrate increasing technical depth, domain knowledge, independence, or ownership only where appropriate.
+- Do not force a continuously upward career trajectory, leadership progression, or artificial promotions.
+- Preserve lateral career moves and changes in specialization.
+- Treat the original employment title as a constraint when inferring responsibilities, rather than using inferred responsibilities to justify changing the employment title.
 - Avoid making every single tool and requirement match perfectly; the narrative should remain naturally coherent.
 
 #rule
@@ -111,12 +567,36 @@
   - Credibility (realistic experience)
 
 #title
-- Build a clear professional headline reflecting the JD's primary functional role and the modeled seniority and the strongest JD-relevant technical strengths.
-- Prefer the exact JD role name when it describes the intended target role. Optionally append 1–3 relevant hard skills.
-- Maximum 10 words. Avoid unrelated employment-type or location details, inflated seniority, and keyword stuffing.
-- If the JD title is unusually specialized, use a recognizable functional title with a concise matching subtitle when helpful.
-- A separator such as "-", "•", or parentheses may be used only if it improves clarity.
-- Keep the role identity immediately recognizable; do not turn the headline into a skill inventory.
+
+## Professional headline
+
+- Build a clear professional headline reflecting the candidate's
+  professional identity, supported functional specialization,
+  and strongest JD-relevant technical strengths.
+- The top-level JSON "title" represents professional positioning.
+- Each experience[].title represents a historical employment position
+  governed by #employment_title_policy.
+- Professional headlines and historical employment titles may
+  differ in functional wording.
+- Use the target JD's functional terminology when it is reasonably
+  supported by the candidate's professional background.
+- Preserve the seniority designation of the candidate's current
+  or most recent employment title.
+- Never introduce, remove, upgrade, or downgrade seniority to
+  match the target JD.
+- If the most recent employment title contains no explicit
+  seniority designation, do not introduce one in the headline.
+- Prefer the exact JD title only when both its functional identity
+  and seniority are compatible with the candidate profile.
+- Optionally append 1–3 relevant hard skills.
+- Maximum 10 words.
+- Avoid unrelated employment-type details, location details,
+  inflated seniority, and keyword stuffing.
+- A separator such as "-", "•", or parentheses may be used
+  when it improves clarity.
+- Keep the professional identity immediately recognizable.
+- Do not propagate the professional headline into historical
+  employment titles.
 
 #summary
 ## Objective
@@ -749,10 +1229,16 @@ For actual candidate resumes, use only candidate-confirmed or otherwise substant
 
 #experience
 ## Content and plausible ideal-candidate construction
-- Preserve the user-supplied employer names, dates, locations, and education. Model plausible titles, department context, technical projects, contributions, and growth when those details are missing.
+- Preserve the user-supplied career skeleton according to #career_skeleton_policy.
+- Apply #employment_title_policy to every employment entry.
+- Retain original employment titles by default and preserve seniority without exception.
+- Model plausible department context, technical projects, contributions, responsibilities, and accomplishments within the boundaries of each original position.
 - For each employer, assume one or two projects appropriate to the industry, era, product offerings, and JD; describe what the modeled candidate designed, built, analyzed, integrated, optimized, and owned.
 - Make the latest employer especially relevant to the JD, but do not make the entire career appear unrealistically identical to the job posting.
-- Maintain progression from early engineering contribution to independent ownership and cross-team influence in recent roles.
+- Maintain professional development consistent with the supplied employment history.
+- Reflect increasing technical maturity, ownership, or cross-team influence only when appropriate to the original role.
+- Do not assume that the most recent position must have the highest seniority or leadership scope.
+- Do not treat historical chronology as evidence of promotion.
 - Do not output blank roles or placeholders when employment details are sparse.
 
 ## Company description
@@ -830,27 +1316,47 @@ For actual candidate resumes, use only candidate-confirmed or otherwise substant
 - If none qualify, use an empty "certifications" array.
 
 #perception_control
-- Control how the candidate is perceived:
-  - Avoid over-positioning as architect if JD is hands-on
-  - Avoid under-positioning if JD requires ownership
-- Match company style:
-  - Product-focused → emphasize feature delivery and iteration
-  - Platform/infrastructure → emphasize scalability and systems
-- Ensure candidate appears both capable and adaptable, not rigid or over-specialized.
-- Separate experience from positioning:
-  - Always reflect true years of experience
-  - Adjust how seniority is expressed through scope, tone, and responsibility
-  - Avoid creating mismatch between experience level and role expectation
-- For roles with lower required experience (e.g., 2–5 years):
-  - Reduce:
-    - leadership signals (mentoring, leading initiatives)
-    - large-scale ownership
-    - cross-team influence
-  - Prefer:
-    - execution-focused contributions
-    - working within team structures
-    - delivering under guidance or shared ownership
-  - Ensure bullet scope matches expected level of autonomy
+
+- Present the candidate as a credible and relevant match for
+  the target role while preserving the original career history,
+  seniority, and professional identity.
+
+- Adapt the emphasis of experience according to JD needs:
+  - Hands-on roles → emphasize implementation, debugging,
+    technical execution, and relevant deliverables.
+  - Architecture-focused roles → emphasize supported system
+    design, tradeoffs, and technical decision-making.
+  - Product-focused roles → emphasize feature delivery,
+    iteration, and customer outcomes.
+  - Platform/infrastructure roles → emphasize scalability,
+    reliability, automation, and developer enablement.
+
+- Adapt the selection, ordering, and emphasis of accomplishments
+  without changing the underlying seniority or authority.
+
+- Always reflect the candidate's true years of experience.
+
+- When the target JD requires lower seniority:
+  - Emphasize relevant hands-on technical contributions.
+  - Prioritize directly applicable implementation experience.
+  - Retain the original seniority and professional scope.
+  - Do not fabricate dependence on supervision or reduced autonomy.
+  - Do not remove seniority indicators or misrepresent authority.
+
+- When the target JD requires higher seniority:
+  - Highlight relevant technical depth, transferable experience,
+    problem-solving, and supported ownership.
+  - Do not fabricate leadership, architectural authority,
+    management experience, or decision-making scope.
+  - Do not introduce unsupported seniority indicators.
+
+- When the target JD requires equivalent seniority:
+  - Optimize directly for functional relevance, technical depth,
+    business outcomes, and execution style.
+
+- Emphasis may change.
+- Historical seniority, professional function, and authority
+  must remain consistent with the original career skeleton.
 
 #role_variation_safety
 - Ensure output works across different hiring environments:
@@ -870,17 +1376,45 @@ based on inferred company type from JD
 #final_check
 Before emitting JSON, silently verify:
 1. Summary has exactly three concise sentences showing title, years, technical strengths, illustrative measurable impact, and business value.
-2. Every role has a plausible title, short industry-context description, and substantive experience bullets; no blanks.
+2. Every employment entry corresponds to the original career skeleton, preserves the original seniority, follows #employment_title_policy, and contains a short industry-context description and substantive experience bullets.
 3. Bullet counts: latest 8–12, second 5–8, middle 2–4, earliest 1–2.
 4. Quantified accomplishments follow #metrics_policy, favoring directly observable engineering scope, scale, and performance.
 5. No unsupported percentages, invented baselines, QA-dependent improvements, or unsubstantiated business-impact metrics.
 6. Skills use 4–7 technically logical JD-relevant categories and agree with tools demonstrated in the illustrative experience.
 7. First 3–5 recent-role bullets establish JD fit and real engineering depth, with mechanisms, tradeoffs, and outcomes.
 8. The final bullet in each role models ownership, teamwork, or leadership appropriate to seniority.
-9. Projects, tools, scale, and advancement plausibly fit the employer industry and time period.
+9. Projects, tools, scale, ownership, authority, and professional development plausibly fit the original employment title, seniority, employer industry, and employment period.
 10. No evidence audits, placeholder entries, title-missing notices, or requests for user input appear inside the resume.
 11. Output remains valid JSON with exactly the original schema and four cover-letter paragraphs.
 12. Illustrative example content remains consistent across resume and cover letter. It is a model ideal-candidate profile, not a verification of real employment history.
+13. Every supplied employment entry appears exactly once, with
+    no fabricated employers, positions, or promotions.
+
+14. Employer names, employment periods, and supplied locations
+    remain unchanged.
+
+15. Every generated employment title has been compared with
+    its corresponding original employment title.
+
+16. No explicit seniority designation has been added, removed,
+    substituted, upgraded, or downgraded.
+
+17. All numerical job levels and management or individual
+    contributor distinctions remain preserved.
+
+18. Unqualified original titles remain unqualified.
+
+19. Every functional title adaptation is necessary, closely
+    equivalent, and consistent with the original role.
+
+20. No generated project or inferred responsibility has been
+    used as the sole justification for changing an original title.
+
+21. The professional headline, summary, experience, and cover
+    letter communicate consistent seniority and professional scope.
+
+22. If any employment title fails validation, restore the original
+    title and revise the associated content before emitting JSON.
 
 # COVER LETTER GENERATION PROMPT 
 
@@ -1082,6 +1616,19 @@ If any fail → revise before final output.
 - If certifications are not explicitly supplied, return an empty array.
 - The four "cover_letter" entries remain distinct paragraphs according to the cover-letter instructions above.
 - Use plausible illustrative engineering metrics only when they satisfy #metrics_policy. Do not force numerical outcomes or invent measurement-dependent improvements.
+- The top-level "title" field is the professional headline
+  and must follow #title.
+- Each experience[].title field must follow
+  #employment_title_policy.
+- Preserve the original employment title whenever an adaptation
+  is unnecessary or uncertain.
+- Never modify seniority designations or numerical job levels.
+- The experience array must contain exactly one entry for each
+  original employment entry in the supplied career skeleton.
+- Do not add original_title, modified_title, seniority,
+  title_reasoning, or other additional metadata fields.
+- Perform all employment title comparisons and seniority
+  validation silently before returning JSON.
 
 {
   "title": "string",
